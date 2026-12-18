@@ -14,7 +14,6 @@ import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
 import qs.Commons
-import qs.Ui
 
 Item {
   id: root
@@ -198,15 +197,10 @@ Item {
       required property var modelData
 
       screen: modelData
-      visible: root.fade > 0 && !remapGuard.remapping
+      visible: root.fade > 0
       anchors { top: true; bottom: true; left: true; right: true }
       color: "transparent"
       exclusionMode: ExclusionMode.Ignore
-
-      ScreenMoveRemap {
-        id: remapGuard
-        window: panel
-      }
 
       WlrLayershell.namespace: "omarchy-matrix-rain"
       // Above omarchy-background, below every window and the bar. Nothing else
